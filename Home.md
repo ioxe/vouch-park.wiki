@@ -16,11 +16,11 @@ currently only merges fragments in the input; could also break up fragments as O
 1. Tokenizer traverse the graph, tokenizing strings within the corrections[]
 1. Template phrase matching (extends across lines)
 
-    * Transforms the graph into a series of 
-    a. matched phrases, each indicating completeness (e.g. need user assistance or not)
-    a. unmatched string literals
+    * Transforms the graph into a series of
+    1. matched phrases, each indicating completeness (e.g. need user assistance or not)
+    1. . unmatched string literals
 
-a) and b) segments must be non-overlapping in the text stream. 
+    matched phrases and string literals must be non-overlapping in the text stream. 
 
 1. How to select best path through this final stage graph, which will serve as the input to ParkingRuleService
 
