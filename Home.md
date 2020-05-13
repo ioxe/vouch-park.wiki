@@ -14,11 +14,13 @@ currently only merges fragments in the input; could also break up fragments as O
     * these can interact (e.g. variable # if selection criteria is fixed or vice versa)
     * currently taking all candidates with "nearest 2" levenshtein
 1. Tokenizer traverse the graph, tokenizing strings within the corrections[]
+    * parts-of-phrase that can take on multiple values in a template are tokenized, otherwise literal is passed through (there might be both a token and literal option for a single segment)
+    * tokenization records coverage percentage of the input string literal (e.g. match %10% on '10A' with 67% coverage)
 1. Template phrase matching (extends across lines)
 
     Transforms the graph into a series of
     1. matched phrases, each indicating completeness (e.g. need user assistance or not)
-    1. . unmatched string literals
+    1. unmatched string literals
 
     Matched phrases and string literals must be non-overlapping in the text stream. 
 
