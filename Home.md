@@ -22,7 +22,7 @@ currently only merges fragments in the input; could also break up fragments as O
     1. matched phrases, each indicating completeness (e.g. need user assistance or not)
     1. unmatched string literals
 
-    Matched phrases and string literals must be non-overlapping in the text stream. 
+    Matched phrases and string literals must be non-overlapping in the text stream. Where possible, regex should be confined to the tokenization step while simple matching takes place here. 
 
 1. How to select best path through this final stage graph, which will serve as the input to ParkingRuleService
 
