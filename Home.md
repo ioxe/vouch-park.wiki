@@ -21,6 +21,7 @@ A non-expert user flow from image capture, machine reading (aka OCR), interactiv
 * Client maps the rules to current datetime and may return:
     * Red/green instantaneous parking status
     * Duration till status changes (red to become green or vice versa)
+    * Highlight bounding boxes that were tokenized / used to generate the parking rules - provides reassurance and/or another entrypoint for the user to provide
     * Natural language explanation (**this by itself may require separate model development**)
 
 ## Backend Pipeline - Detailed
