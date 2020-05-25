@@ -1,10 +1,38 @@
-How to evaluate the OCR + correction pipeline (may be supervised)?
-How to pick the best candidate given multiple OCR outputs and multiple correction candidates (typically unsupervised)?
+## OCR Error Taxonomy
 
-## Supervised approach to evaluate OCR parameters and interaction with correction step
+OCR generated sequences from 2D text layout contain errors of the following types:
+
+* Missing words or characters - text might be indistinct or occluded
+* Introduced words or characters - non-text patterns will map to characters if the model is trying hard enough
+* Misread characters - aka substitution
+* Incorrect word segmentation - can be viewed as a special case character error
+* Mis-ordered word or phrase within a longer text - multi-column layouts or unusual spacing/sizing can cause a mismatch between OCR predicted phrase ordering and human read ordering; indeed humans may disagree given a sufficiently complex layout!
+
+As a rule they will **not** contain transpositions of the source text unless these are introduced by (say) a language model correction layer above the character level detection. 
+
+## Evaluation Objectives
+
+1. How to evaluate multiple OCR models given a labeled dataset?
+1. Is it possible to ensemble multiple OCR model generated sequences in an unsupervised setting?
+1. Do either individual model or ensemble methods interact non-linearly with downstream, domain specific sequence correction (e.g. a vocabulary specific language model in which predicted words matched to a nearest neighbor)? That is, might a model that scores lower vs. a label but makes more easily rectified mistakes result in a better final output than a model that is often perfect but occasionally goes haywire (and can’t be corrected)?
+
+## Sequence Matching Metrics
+
+* Character error rate
+* Word error rate
+* Bag of words match
+* Mean vs. other metrics across the distribution of results
+
+## Supervised approach to evaluate OCR predicted sequences
+
 1. obtain OCR sequence with line and bounding box information
-1. flatten predicted sequence + gold label
-1. align sequences => score without any correction
+1. flatten predicted sequence, using bounding box information if needed
+1. align sequence and label
+    1. Addresses all but sub-sequence reordering
+1. Look for bag-of-words matches and re-order within predicted sequence
+1. Repeat sequence alignment with re-ordered sequence
+1. compute character and word error rates 
+
 1. input predicted sequence into correction pipeline
 1. for seq in corrected_predictions_array
     1. repeat steps #1, #2
