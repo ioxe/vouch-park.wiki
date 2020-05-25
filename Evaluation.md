@@ -4,11 +4,12 @@ OCR generated sequences from 2D text layout contain errors of the following type
 
 * Missing words or characters - text might be indistinct or occluded
 * Introduced words or characters - non-text patterns will map to characters if the model is trying hard enough
-* Misread characters - aka substitution
-* Incorrect word segmentation - can be viewed as a special case character error
-* Mis-ordered word or phrase within a longer text - multi-column layouts or unusual spacing/sizing can cause a mismatch between OCR predicted phrase ordering and human read ordering; indeed humans may disagree given a sufficiently complex layout!
+* Misread characters - character may be variegated in appearance, or be improperly cropped by the model's attempt to fit variably sized or variably aligned text to a consistent baseline + line height
+    * character errors are not uniformly distributed across the character set; characters with strokes in common are much more likely to be confused for one another
+* Incorrect word segmentation - can be viewed as a special case character error, singled out because of challenging effects on downstream evaluation (e.g. word-error-rate)
+* Translocated word or phrase within a longer text - multi-column layouts or unusual spacing/sizing can cause a mismatch between OCR predicted phrase ordering and human read ordering; indeed humans may disagree given a sufficiently complex layout!
 
-As a rule they will **not** contain transpositions of the source text unless these are introduced by (say) a language model correction layer above the character level detection. 
+As a rule they will **not** contain character level transpositions of the source text unless these are introduced by (say) a language model correction layer above the character level detection. 
 
 ## Evaluation Objectives
 
@@ -18,22 +19,30 @@ As a rule they will **not** contain transpositions of the source text unless the
 
 ## Sequence Matching Metrics
 
-* Character error rate
-* Word error rate
-* Bag of words match
-* Mean vs. other metrics across the distribution of results
+* Character error rate aka Levenshtein distance
+* A variation on Levenshtein-Damerau distance where (1D) neighboring character transposition is replaced with (2D) neighboring phrase translocation
+* [Word error rate](https://en.wikipedia.org/wiki/Word_error_rate) - insertion/substitution/deletion distance computed at a whole word level, sensitive to both segmentation and ordering
+* Bag of words comparison e.g. [Token Set Ratio](https://github.com/seatgeek/fuzzywuzzy) - insensitive to translocation
 
-## Supervised approach to evaluate OCR predicted sequences
+With each of these metrics, mean vs. spread in the distribution of results across a labeled dataset may be chosen in ranking models. 
+
+## Predicted Sequence Evaluation Mechanics
 
 1. obtain OCR sequence with line and bounding box information
 1. flatten predicted sequence, using bounding box information if needed
-1. align sequence and label
-    1. Addresses all but sub-sequence reordering
-1. Look for bag-of-words matches and re-order within predicted sequence
+1. first pass align sequence and label
+    1. Addresses all but sub-sequence translocation
+    1. bag-of-words metrics can be computed at this step
+1. perform approximate sub-sequence matching using each contiguous mismatched sequence above a threshold length as input; determine translocation if a better match is found that does not itself already have a match (i.e. due to a substring being repeated)
+1. re-order within predicted sequence based on the above
 1. Repeat sequence alignment with re-ordered sequence
 1. compute character and word error rates 
 
-1. input predicted sequence into correction pipeline
+***
+
+## Unsupervised ensemble methods
+
+1. input each predicted sequence into correction pipeline
 1. for seq in corrected_predictions_array
     1. repeat steps #1, #2
     1. find best aligned (lowest scoring) sequence
