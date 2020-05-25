@@ -38,6 +38,12 @@ With each of these metrics, mean vs. spread in the distribution of results acros
 1. Repeat sequence alignment with re-ordered sequence
 1. compute character and word error rates 
 
+### 2D neighbor representation
+
+https://user-images.githubusercontent.com/4131548/82823969-5a28ec80-9e5d-11ea-887b-0e38c7d72d57.png
+
+This example can be read as a single line or as 2 lines (the first anchored by "TO" and the second by "A.M.", with ambiguous handling of the large digits). A data structure that captures relative 2D positioning could be used to generate possible re-orderings and/or verify the validity of candidate translocations returned by a sub-sequence match.
+
 ***
 
 ## Unsupervised ensemble methods
