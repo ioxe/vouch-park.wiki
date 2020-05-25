@@ -16,6 +16,7 @@ As a rule they will **not** contain character level transpositions of the source
 1. How to evaluate multiple OCR models given a labeled dataset?
 1. Is it possible to ensemble multiple OCR model generated sequences in an unsupervised setting?
 1. Do either individual model or ensemble methods interact non-linearly with downstream, domain specific sequence correction (e.g. a vocabulary specific language model in which predicted words matched to a nearest neighbor)? That is, might a model that scores lower vs. a label but makes more easily rectified mistakes result in a better final output than a model that is often perfect but occasionally goes haywire (and can’t be corrected)?
+1. Given a diversity of model cost (in both $$, bandwidth, battery and time) and performance, can ensembling and/or downstream correction of less expensive models be used to determine whether and when to call on a more expensive model?
 
 ## Sequence Matching Metrics
 
