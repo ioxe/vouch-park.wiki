@@ -21,6 +21,7 @@ As a rule they will **not** contain character level transpositions of the source
 ## Sequence Matching Metrics
 
 * Character error rate aka Levenshtein distance
+* Generalized Levenshtein Distance- in which substitution penalty is non-uniform and source to destination character specific, reflecting the [underlying error distribution](https://nlp.stanford.edu/IR-book/html/htmledition/edit-distance-1.html)
 * A variation on Levenshtein-Damerau distance where (1D) neighboring character transposition is replaced with (2D) neighboring phrase translocation
 * [Word error rate](https://en.wikipedia.org/wiki/Word_error_rate) - insertion/substitution/deletion distance computed at a whole word level, sensitive to both segmentation and ordering
 * Bag of words comparison e.g. [Token Set Ratio](https://github.com/seatgeek/fuzzywuzzy) - insensitive to translocation
@@ -37,7 +38,7 @@ With each of these metrics, mean vs. spread in the distribution of results acros
 1. perform approximate sub-sequence matching using each contiguous mismatched sequence above a threshold length as input; determine translocation if a better match is found that does not itself already have a match (i.e. due to a substring being repeated)
 1. re-order within predicted sequence based on the above
 1. Repeat sequence alignment with re-ordered sequence
-1. compute character and word error rates 
+1. compute character and word error rates, retaining translocation penalty in scoring
 
 ### 2D neighbor representation
 
