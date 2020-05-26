@@ -21,12 +21,18 @@ As a rule they will **not** contain character level transpositions of the source
 ## Sequence Matching Metrics
 
 * Character error rate aka Levenshtein distance
-* Generalized Levenshtein Distance- in which substitution penalty is non-uniform and source to destination character specific, reflecting the [underlying error distribution](https://nlp.stanford.edu/IR-book/html/htmledition/edit-distance-1.html)
-* A variation on Levenshtein-Damerau distance where (1D) neighboring character transposition is replaced with (2D) neighboring phrase translocation
+* Generalized Levenshtein Distance- in which substitution penalty is symbol dependent, reflecting the [underlying error distribution](https://nlp.stanford.edu/IR-book/html/htmledition/edit-distance-1.html)
+* A 2D extension of Levenshtein-Damerau distance, allowing for sub-sequence _translocation_ to neighboring lines vs. just 1D neighboring character _transposition_
 * [Word error rate](https://en.wikipedia.org/wiki/Word_error_rate) - insertion/substitution/deletion distance computed at a whole word level, sensitive to both segmentation and ordering
 * Bag of words comparison e.g. [Token Set Ratio](https://github.com/seatgeek/fuzzywuzzy) - insensitive to translocation
 
 With each of these metrics, mean vs. spread in the distribution of results across a labeled dataset may be chosen in ranking models. 
+
+### 2D neighbor representation
+
+![7 A.M. TO 8 A.M.](https://user-images.githubusercontent.com/4131548/82823969-5a28ec80-9e5d-11ea-887b-0e38c7d72d57.png)
+
+This example can be read as a single line or as 2 lines (the first anchored by "TO" and the second by "A.M.", with ambiguous handling of the large digits). A data structure that captures relative 2D positioning could be used to generate possible re-orderings and/or verify the validity of candidate translocations returned by a sub-sequence match.
 
 ## Predicted Sequence Evaluation Mechanics
 
@@ -39,12 +45,6 @@ With each of these metrics, mean vs. spread in the distribution of results acros
 1. re-order within predicted sequence based on the above
 1. Repeat sequence alignment with re-ordered sequence
 1. compute character and word error rates, retaining translocation penalty in scoring
-
-### 2D neighbor representation
-
-![7 A.M. TO 8 A.M.](https://user-images.githubusercontent.com/4131548/82823969-5a28ec80-9e5d-11ea-887b-0e38c7d72d57.png)
-
-This example can be read as a single line or as 2 lines (the first anchored by "TO" and the second by "A.M.", with ambiguous handling of the large digits). A data structure that captures relative 2D positioning could be used to generate possible re-orderings and/or verify the validity of candidate translocations returned by a sub-sequence match.
 
 ***
 
